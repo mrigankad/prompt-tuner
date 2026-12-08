@@ -1,0 +1,1 @@
+Classify the customer message into one intent: refund, order_status, cancel, other. Reply with the label only.

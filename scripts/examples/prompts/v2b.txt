@@ -1,0 +1,1 @@
+Classify the customer message into one intent. Labels: refund, order_status, cancel, other. Reply with JSON only: {"intent": "<label>"}. Examples: "money back please" -> refund; "where is my parcel" -> order_status.

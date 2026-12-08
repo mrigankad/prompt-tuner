@@ -1,0 +1,1 @@
+Classify the customer message into one intent. Labels: refund (money back, replacement for a faulty item), order_status (where or when a parcel is), cancel (stop an order or subscription), other (anything else). Reply with the label only.

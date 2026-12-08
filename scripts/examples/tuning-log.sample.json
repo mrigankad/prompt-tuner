@@ -1,0 +1,65 @@
+{
+  "task": "Route customer messages to one of four intents, returning a label only.",
+  "baseline": "v0",
+  "test_set": {
+    "file": "tests.sample.jsonl",
+    "sha256": "4971cf1c02286074aa96f6ca89a79760d0554b329347b00c3588c645ab020565"
+  },
+  "versions": [
+    {
+      "version": "v0",
+      "prompt_sha256": "17a80b0136ae9c7b2ba3661248b690181537d0054b654cfe85a9ff60f6d5724b",
+      "test_set_sha256": "4971cf1c02286074aa96f6ca89a79760d0554b329347b00c3588c645ab020565",
+      "passed": 11,
+      "total": 20,
+      "pass_rate": 0.55,
+      "change_note": "Baseline prompt as written by the user.",
+      "changes": []
+    },
+    {
+      "version": "v1",
+      "prompt_sha256": "cc9c36c99fec2e00107347b38882d834deafde4e725f60ddadf7e399d2b62e6c",
+      "test_set_sha256": "4971cf1c02286074aa96f6ca89a79760d0554b329347b00c3588c645ab020565",
+      "passed": 14,
+      "total": 20,
+      "pass_rate": 0.7,
+      "change_note": "Added one-line definitions for each label.",
+      "changes": [
+        "Added a definition line for each of the four labels."
+      ]
+    },
+    {
+      "version": "v2",
+      "prompt_sha256": "d5b1d463a8921788d24105d20d62b2fafa69417d8e4050eadc9a05b4afa25da8",
+      "test_set_sha256": "4971cf1c02286074aa96f6ca89a79760d0554b329347b00c3588c645ab020565",
+      "passed": 15,
+      "total": 20,
+      "pass_rate": 0.75,
+      "change_note": "Output must be JSON with one key, intent.",
+      "changes": [
+        "Changed the output rule to a JSON object with a single intent key."
+      ]
+    },
+    {
+      "version": "v3",
+      "prompt_sha256": "c3717ee7908a17683970d4b60acadbbf11786595e59c266ed34d7934fb954cc1",
+      "test_set_sha256": "4971cf1c02286074aa96f6ca89a79760d0554b329347b00c3588c645ab020565",
+      "passed": 17,
+      "total": 20,
+      "pass_rate": 0.85,
+      "change_note": "Added rule for messages with two intents.",
+      "changes": [
+        "Added the rule: when two intents appear, return the one the customer wants acted on now."
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "version": "v2b",
+      "prompt_sha256": "d4fdca01a1cfea4a6a7d289dc1d95112c9b4b5241c82bae6990fa18cde4d09c9",
+      "test_set_sha256": "4971cf1c02286074aa96f6ca89a79760d0554b329347b00c3588c645ab020565",
+      "pass_rate": 0.7,
+      "change_note": "Added two few-shot examples instead of definitions; worse on edge cases."
+    }
+  ]
+}
